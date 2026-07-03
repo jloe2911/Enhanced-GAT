@@ -1,18 +1,87 @@
 # SemREC2023
 
-1. Download [OWL2Bench](https://github.com/semrec/semrec.github.io/tree/main/Datasets_SemREC2022/ORE).
-2. Download [ORE](https://github.com/semrec/semrec.github.io/tree/main/Datasets_SemREC2022/OWL2Bench).
-3. Download [CaLiGraph](https://data.dws.informatik.uni-mannheim.de/CaLiGraph/CaLiGraph-for-SemREC/SemREC-2022-Datasets/).
-4. Run ```train.ipynb``` to train the following models:
+This branch contains the SemREC benchmark setup for ORE, OWL2Bench, and CaLiGraph.
 
-* Graph Attention Network (GAT).
-* 2-Hop Graph Attention Network (2-Hop GAT): an extended version of Graph Attention Network that aggregates node information that are 2 hop away. 
-* Filtered 2-Hop Graph Attention Network (Filtered 2-Hop GAT): Filtered 2-Hop GAT with a filtering mechanism to include two RDF rules: (1) subclass transitivity: if A is a subclass of B, and B is a subclass of C, then A is also a subclass of C, and (2) if A is a type of B and B is a subclass of C, then A is also a type of C.
+## Datasets
 
-5. Run ```eval.ipynb``` to evaluate the models. The metrics are Hits@1 and Hits@10. The trained models can also be found [here](https://drive.google.com/drive/folders/1-PYc8YT9iukTdUkhf-PRbksAxv0jfjq4?usp=sharing).
+Download the benchmark datasets and keep the following local layout:
 
-# Quick Tour
+```text
+datasets/OWL2Bench/OWL2Bench1/
+datasets/OWL2Bench/OWL2Bench2/
+datasets/ORE/ORE1/
+datasets/ORE/ORE2/
+datasets/ORE/ORE3/
+datasets/clg/clg_10e4/
+datasets/clg/clg_10e5/
+```
 
-- ```caligraph_full.ipynb```: enables to run the models the entire caligraph ontology. 
-- ```axioms.ipynb```: enables to output the number of different axioms for each dataset. 
-- ```stats.ipynb```: enables to output the number of different edges and the number of nodes for each dataset. 
+Dataset sources:
+
+- OWL2Bench and ORE: <https://semrec.github.io/>
+- CaLiGraph: <https://data.dws.informatik.uni-mannheim.de/CaLiGraph/CaLiGraph-for-SemREC/SemREC-2022-Datasets/>
+
+## Models
+
+The evaluated model variants are:
+
+- `GAT`: Graph Attention Network.
+- `2-Hop GAT`: GAT with an additional two-hop message-passing path.
+- `Filtered 2-Hop GAT`: rule-guided two-hop GAT using subclass transitivity and membership reasoning patterns.
+
+Pretrained Colab/SemREC model checkpoints are stored in:
+
+```text
+results_semrec/
+```
+
+The expected checkpoint names follow this pattern:
+
+```text
+<dataset>_GAT.zip
+<dataset>_2HopGAT.zip
+<dataset>_Filtered2HopGAT.zip
+```
+
+## Evaluation
+
+To reuse the pretrained Colab models and calculate `MRR`, `Hits@1`, `Hits@5`, and `Hits@10` for subsumption and membership relations, run:
+
+```powershell
+python scripts/evaluate_semrec_models.py
+```
+
+The result table is written to:
+
+```text
+results_semrec/semrec_reuse_eval_metrics.csv
+```
+
+To evaluate only selected datasets:
+
+```powershell
+python scripts/evaluate_semrec_models.py --datasets ORE1 OWL2Bench1
+```
+
+The script reloads the saved Colab weights into current PyTorch Geometric model modules for compatibility, then evaluates the trained embeddings without retraining.
+
+## Training
+
+To retrain the models from scratch, use:
+
+```text
+train.ipynb
+```
+
+To run the original notebook-based evaluation workflow, use:
+
+```text
+eval.ipynb
+```
+
+## Quick Tour
+
+- `caligraph_full.ipynb`: runs the models on the full CaLiGraph ontology.
+- `axioms.ipynb`: outputs counts of different axiom types for each dataset.
+- `stats.ipynb`: outputs edge and node statistics for each dataset.
+- `scripts/evaluate_semrec_models.py`: reuses pretrained SemREC models and writes MRR/Hits metrics for subsumption and membership.
