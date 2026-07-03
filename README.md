@@ -58,13 +58,14 @@ If `torch` or `torch-geometric` installation fails, install a compatible PyTorch
 
 The code expects datasets under `datasets/`. For a self-contained thesis submission, include this directory with the submitted archive. If the repository is shared without data, download the data and keep the same local layout:
 
-- Noisy Pizza and Family datasets generated with the NSORN framework: [jloe2911/NSORN](https://github.com/jloe2911/NSORN)
+- Noisy Pizza, Family, and OWL2Bench-derived datasets generated with the NSORN framework: [jloe2911/NSORN](https://github.com/jloe2911/NSORN)
 
 Required local directories:
 
 ```text
 datasets/noise_pizza/
 datasets/noise_family/
+datasets/noise_OWL2Bench/
 ```
 
 ## Reproducing the Results
@@ -83,6 +84,7 @@ Run the following commands from the repository root:
 python main.py --protocol nsorn --groups noise_pizza_100
 python main.py --protocol nsorn --groups noise_pizza_250
 python main.py --protocol nsorn --groups noise_family
+python main.py --protocol nsorn --groups noise_owl2bench
 ```
 
 Result files are written to:
@@ -131,6 +133,7 @@ The CLI exposes dataset groups through `--groups`:
 - `noise_pizza_100`: Pizza 100 no-noise and noisy test files.
 - `noise_pizza_250`: Pizza 250 no-noise and noisy test files.
 - `noise_family`: Family no-noise and noisy test files.
+- `noise_owl2bench`: OWL2Bench-derived no-noise and noisy test files.
 - `all`: every group above.
 
 ## Reproducibility Notes

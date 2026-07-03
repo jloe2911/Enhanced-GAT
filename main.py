@@ -83,6 +83,27 @@ def get_dataset_groups():
             ],
             loader="owl",
         ),
+        "noise_owl2bench": build_dataset_configs(
+            path="./datasets/noise_OWL2Bench/",
+            train_file="OWL2DL-1_train.owl",
+            file_prefix="noise_OWL2DL-1",
+            test_files=[
+                "OWL2DL-1_test.owl",
+                "OWL2DL-1_random_0.25_test.owl",
+                "OWL2DL-1_random_0.5_test.owl",
+                "OWL2DL-1_random_0.75_test.owl",
+                "OWL2DL-1_random_1_test.owl",
+                "OWL2DL-1_gnn_0.25_test.owl",
+                "OWL2DL-1_gnn_0.5_test.owl",
+                "OWL2DL-1_gnn_0.75_test.owl",
+                "OWL2DL-1_gnn_1_test.owl",
+                "OWL2DL-1_logical_0.25_test.owl",
+                "OWL2DL-1_logical_0.5_test.owl",
+                "OWL2DL-1_logical_0.75_test.owl",
+                "OWL2DL-1_logical_1_test.owl",
+            ],
+            loader="owl",
+        ),
     }
 
 
@@ -323,7 +344,7 @@ def parse_args():
         default=["all"],
         help=(
             "Dataset groups to run: all, noise_pizza_100, noise_pizza_250, "
-            "noise_family."
+            "noise_family, noise_owl2bench."
         ),
     )
     parser.add_argument(
