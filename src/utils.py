@@ -137,7 +137,7 @@ def _collect_nodes_from_frames(frames):
     )
 
 
-def load_ore_files(pathfilename):
+def load_owl_files(pathfilename):
     with open(pathfilename, "r", encoding="utf-8", newline="\n") as nt_file:
         first_chunk = nt_file.read(256).lstrip()
 
@@ -205,15 +205,15 @@ def _is_object_property_assertion(row):
     )
 
 
-def load_ore_graphs(path, train_file, test_file, all_node_files=None):
+def load_owl_graphs(path, train_file, test_file, all_node_files=None):
     print("Running...", train_file, test_file)
 
-    df_train = load_ore_files(path + train_file)
-    df_test = load_ore_files(path + test_file)
+    df_train = load_owl_files(path + train_file)
+    df_test = load_owl_files(path + test_file)
     if all_node_files is None:
         all_nodes = _collect_nodes_from_frames([df_train, df_test])
     else:
-        node_frames = [load_ore_files(path + filename) for filename in all_node_files]
+        node_frames = [load_owl_files(path + filename) for filename in all_node_files]
         all_nodes = _collect_nodes_from_frames(node_frames)
 
     train_background_mask = df_train.apply(_is_object_property_assertion, axis=1)
@@ -260,81 +260,7 @@ def load_ore_graphs(path, train_file, test_file, all_node_files=None):
     )
 
 
-def load_clg_files(pathfilename):
-
-    nt_file = open(pathfilename, "r")
-    lines = nt_file.readlines()
-    lines = lines[0].split(" .")
-
-    entity_dict = dict({"s": [], "p": [], "o": []})
-
-    for line in lines[:-1]:
-        entities = line.split(" ")
-        entity_dict["s"].append(entities[0])
-        entity_dict["p"].append(entities[1])
-        entity_dict["o"].append(entities[2])
-
-    df = pd.DataFrame(entity_dict)
-
-    return df
-
-
-def load_clg_graphs(path, train_file, test_file, all_node_files=None):
-    print("Running...", train_file, test_file)
-
-    df_train = load_clg_files(path + train_file)
-    df_test = load_clg_files(path + test_file)
-    if all_node_files is None:
-        all_nodes = _collect_nodes_from_frames([df_train, df_test])
-    else:
-        node_frames = [load_clg_files(path + filename) for filename in all_node_files]
-        all_nodes = _collect_nodes_from_frames(node_frames)
-
-    train_background_mask = df_train.apply(_is_object_property_assertion, axis=1)
-    df_train_background = df_train[train_background_mask]
-    g_train = create_graph(df_train, all_nodes)
-
-    df_train_filter_subclass = df_train[df_train["p"].map(_is_subclass_predicate)]
-    g_train_filter_subclass = create_graph(df_train_filter_subclass, all_nodes)
-
-    df_train_filter_assertion = df_train[
-        df_train.apply(_is_membership_assertion, axis=1)
-    ]
-    g_train_filter_assertion = create_graph(df_train_filter_assertion, all_nodes)
-
-    print(
-        "# Train - Triplets: "
-        f"{len(df_train)}, # Object property triplets: {len(df_train_background)}, "
-        f"# Nodes: {g_train.number_of_nodes()}, # Edges: {g_train.number_of_edges()}"
-    )
-
-    test_background_mask = df_test.apply(_is_object_property_assertion, axis=1)
-    df_test_background = df_test[test_background_mask]
-    g_test = create_graph(df_test_background, all_nodes)
-
-    df_test_filter_subclass = df_test[df_test["p"].map(_is_subclass_predicate)]
-    g_test_filter_subclass = create_graph(df_test_filter_subclass, all_nodes)
-
-    df_test_filter_assertion = df_test[df_test.apply(_is_membership_assertion, axis=1)]
-    g_test_filter_assertion = create_graph(df_test_filter_assertion, all_nodes)
-
-    print(
-        f"# Test - Triplets: {len(df_test_background)}, # Nodes: {g_test.number_of_nodes()}, # Edges: {g_test.number_of_edges()}"
-    )
-
-    print()
-
-    return (
-        g_train,
-        g_train_filter_subclass,
-        g_train_filter_assertion,
-        g_test,
-        g_test_filter_subclass,
-        g_test_filter_assertion,
-    )
-
-
-def build_dataset_configs(path, train_file, file_prefix, test_files, loader="ore"):
+def build_dataset_configs(path, train_file, file_prefix, test_files, loader="owl"):
     configs = []
     for test_file in test_files:
         suffix = test_file.rsplit(".", 1)[0].replace(train_file.rsplit(".", 1)[0], "")
@@ -357,8 +283,7 @@ def train_dataset_collection(device, datasets):
     from src.gnn import GNN
 
     loaders = {
-        "ore": load_ore_graphs,
-        "clg": load_clg_graphs,
+        "owl": load_owl_graphs,
     }
     training_runs = [
         ("GAT", "GAT", False),
@@ -369,7 +294,7 @@ def train_dataset_collection(device, datasets):
     trained_datasets = set()
 
     for dataset in datasets:
-        loader_name = dataset.get("loader", "ore")
+        loader_name = dataset.get("loader", "owl")
         graph_loader = loaders[loader_name]
         model_file = dataset.get("model_file", dataset["file"])
         training_key = (

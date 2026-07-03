@@ -42,13 +42,6 @@ def get_namespace(dataset_name):
     normalized_name = dataset_name.lower()
     if normalized_name.startswith("family") or "family" in normalized_name:
         return Namespace("http://www.example.com/genealogy.owl#")
-    if (
-        dataset_name.startswith("OWL2DL-")
-        or dataset_name.startswith("OWL2Bench")
-        or "OWL2DL-" in dataset_name
-        or "OWL2Bench" in dataset_name
-    ):
-        return Namespace("https://kracr.iiitd.edu.in/OWL2Bench#")
     if normalized_name.startswith("pizza") or "pizza" in normalized_name:
         return Namespace("http://www.co-ode.org/ontologies/pizza/pizza.owl#")
     raise ValueError(f"Unknown NSORN namespace for dataset '{dataset_name}'")

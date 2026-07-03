@@ -7,7 +7,7 @@ import torch_geometric
 
 from src.gnn import GNN, format_metrics
 from src.nsorn_protocol import run_nsorn_protocol
-from src.utils import build_dataset_configs, load_clg_graphs, load_ore_graphs
+from src.utils import build_dataset_configs, load_owl_graphs
 
 
 SEED = 10
@@ -39,7 +39,7 @@ def get_dataset_groups():
                 "pizza_100_logical_0.75_test.owl",
                 "pizza_100_logical_1_test.owl",
             ],
-            loader="ore",
+            loader="owl",
         ),
         "noise_pizza_250": build_dataset_configs(
             path="./datasets/noise_pizza/",
@@ -60,7 +60,7 @@ def get_dataset_groups():
                 "pizza_250_logical_0.75_test.owl",
                 "pizza_250_logical_1_test.owl",
             ],
-            loader="ore",
+            loader="owl",
         ),
         "noise_family": build_dataset_configs(
             path="./datasets/noise_family/",
@@ -81,91 +81,8 @@ def get_dataset_groups():
                 "family_logical_0.75_test.owl",
                 "family_logical_1_test.owl",
             ],
-            loader="ore",
+            loader="owl",
         ),
-        "noise_owl2bench": build_dataset_configs(
-            path="./datasets/noise_OWL2Bench/",
-            train_file="OWL2DL-1_train.owl",
-            file_prefix="noise_OWL2DL-1",
-            test_files=[
-                "OWL2DL-1_test.owl",
-                "OWL2DL-1_random_0.25_test.owl",
-                "OWL2DL-1_random_0.5_test.owl",
-                "OWL2DL-1_random_0.75_test.owl",
-                "OWL2DL-1_random_1_test.owl",
-                "OWL2DL-1_gnn_0.25_test.owl",
-                "OWL2DL-1_gnn_0.5_test.owl",
-                "OWL2DL-1_gnn_0.75_test.owl",
-                "OWL2DL-1_gnn_1_test.owl",
-                "OWL2DL-1_logical_0.25_test.owl",
-                "OWL2DL-1_logical_0.5_test.owl",
-                "OWL2DL-1_logical_0.75_test.owl",
-                "OWL2DL-1_logical_1_test.owl",
-            ],
-            loader="ore",
-        ),
-        "owl2bench": [
-            {
-                "path": "./datasets/OWL2Bench/OWL2Bench1/",
-                "train_file": "_train_OWL2Bench1.owl",
-                "test_file": "_test_OWL2Bench1.owl",
-                "file": "OWL2Bench1",
-                "model_file": "OWL2Bench1",
-                "loader": "ore",
-            },
-            {
-                "path": "./datasets/OWL2Bench/OWL2Bench2/",
-                "train_file": "_train_OWL2Bench2.owl",
-                "test_file": "_test_OWL2Bench2.owl",
-                "file": "OWL2Bench2",
-                "model_file": "OWL2Bench2",
-                "loader": "ore",
-            },
-        ],
-        "ore": [
-            {
-                "path": "./datasets/ORE/ORE1/",
-                "train_file": "_train_ORE1.owl",
-                "test_file": "_test_ORE1.owl",
-                "file": "ORE1",
-                "model_file": "ORE1",
-                "loader": "ore",
-            },
-            {
-                "path": "./datasets/ORE/ORE2/",
-                "train_file": "_train_ORE2.owl",
-                "test_file": "_test_ORE2.owl",
-                "file": "ORE2",
-                "model_file": "ORE2",
-                "loader": "ore",
-            },
-            {
-                "path": "./datasets/ORE/ORE3/",
-                "train_file": "_train_ORE3.owl",
-                "test_file": "_test_ORE3.owl",
-                "file": "ORE3",
-                "model_file": "ORE3",
-                "loader": "ore",
-            },
-        ],
-        "clg": [
-            {
-                "path": "./datasets/clg/clg_10e4/",
-                "train_file": "clg_10e4-train.nt",
-                "test_file": "clg_10e4-test.nt",
-                "file": "clg_10e4",
-                "model_file": "clg_10e4",
-                "loader": "clg",
-            },
-            {
-                "path": "./datasets/clg/clg_10e5/",
-                "train_file": "clg_10e5-train.nt",
-                "test_file": "clg_10e5-test.nt",
-                "file": "clg_10e5",
-                "model_file": "clg_10e5",
-                "loader": "clg",
-            },
-        ],
     }
 
 
@@ -199,8 +116,7 @@ def flatten_selected_datasets(group_names, dataset_names=None):
 
 def get_graph_loader(loader_name):
     loaders = {
-        "ore": load_ore_graphs,
-        "clg": load_clg_graphs,
+        "owl": load_owl_graphs,
     }
     return loaders[loader_name]
 
@@ -407,13 +323,13 @@ def parse_args():
         default=["all"],
         help=(
             "Dataset groups to run: all, noise_pizza_100, noise_pizza_250, "
-            "noise_family, noise_owl2bench, owl2bench, ore, clg."
+            "noise_family."
         ),
     )
     parser.add_argument(
         "--datasets",
         nargs="*",
-        help="Optional dataset file ids to filter to, e.g. OWL2Bench1 or ORE1.",
+        help="Optional dataset file ids to filter to.",
     )
     parser.add_argument(
         "--models-dir",
