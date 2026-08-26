@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Leakage-safe coverage of evaluated assertions by the two rule-guided paths.}
+\label{tab:filtered-gat-path-coverage}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & \multicolumn{2}{c}{Membership} & \multicolumn{2}{c}{Subsumption} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & $N$ & Covered (\%) & $N$ & Covered (\%) \\
+\midrule
+OWL2Bench1 & 2,283 & 493 (21.59) & 30 & 0 (0.00) \\
+OWL2Bench2 & 4,437 & 760 (17.13) & 30 & 0 (0.00) \\
+ORE1 & 15,157 & 8,105 (53.47) & 2,342 & 0 (0.00) \\
+ORE2 & 15,166 & 7,578 (49.97) & 2,344 & 0 (0.00) \\
+ORE3 & 15,148 & 7,774 (51.32) & 2,340 & 0 (0.00) \\
+CaLiGraph10e4 & 14,738 & 5,161 (35.02) & 17,132 & 6,791 (39.64) \\
+CaLiGraph10e5 & 8,565 & 29 (0.34) & 27,508 & 332 (1.21) \\
+Family & 310 & 57 (18.39) & 9 & 0 (0.00) \\
+Pizza 100 & 364 & 88 (24.18) & 9 & 0 (0.00) \\
+Pizza 250 & 438 & 96 (21.92) & 9 & 0 (0.00) \\
+OWL2DL-1 & 510 & 39 (7.65) & 122 & 0 (0.00) \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize
+Coverage uses positive training assertions only. A target is covered when at least one distinct intermediate node instantiates the relevant two-edge pattern; the target edge itself is excluded from evidence.
+\end{minipage}
+\end{table}

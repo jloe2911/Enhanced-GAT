@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Leakage-controlled NSORN membership path coverage after excluding exact test assertions already present in the positive training graph.}
+\label{tab:nsorn-membership-nonoverlap-path-coverage}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Total & Direct overlap & Non-overlap & Covered & Coverage (\%) \\
+\midrule
+Family & 310 & 59 & 251 & 57 & 22.71 \\
+Pizza 100 & 364 & 0 & 364 & 88 & 24.18 \\
+Pizza 250 & 438 & 0 & 438 & 96 & 21.92 \\
+OWL2DL-1 & 510 & 247 & 263 & 39 & 14.83 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.96\linewidth}\footnotesize
+Coverage requires a positive-training-only $\texttt{rdf:type}\rightarrow\texttt{rdfs:subClassOf}$ path. Exact overlapping membership targets are excluded from the numerator and denominator; the training graph itself is unchanged.
+\end{minipage}
+\end{table}
